@@ -3,26 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Block Bus Pop</title>
+<title>BusPop</title>
 <link rel="shortcut icon" href="TemplateData/favicon.ico">
 <style>
-  html, body { margin: 0; height: 100%; background: #2b2540; overflow: hidden; touch-action: none; }
+  html, body { margin: 0; height: 100%; background: #8FD8F7; overflow: hidden; touch-action: none; }
   /* Game dọc: trên điện thoại phủ kín màn hình; trên máy tính là khung dọc tỉ lệ điện thoại ở giữa. */
   #wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
   #box { position: relative; height: 100%; width: 100%; }
   @media (min-aspect-ratio: 3/4) { #box { width: auto; aspect-ratio: 9 / 19.5; } }
-  #unity-canvas { width: 100%; height: 100%; display: block; background: #8fd16a; }
-  #load { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-          gap: 14px; background: #2b2540; color: #fff; font: 700 18px system-ui, sans-serif; }
-  #bar { width: 60%; max-width: 260px; height: 14px; border-radius: 8px; background: #4a4166; overflow: hidden; }
-  #fill { height: 100%; width: 0; background: #7bd84a; transition: width .2s; }
-  #err { color: #ffb3b3; font-size: 14px; padding: 0 20px; text-align: center; }
+  #unity-canvas { width: 100%; height: 100%; display: block; background: #8FD8F7; }
+  /* Màn hình tải: ảnh key art BusPop phủ kín, canh trên (logo luôn thấy), thanh tải ở đáy - giống màn tải trong game. */
+  #load { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+          gap: 10px; padding-bottom: 9%; box-sizing: border-box;
+          background: #8FD8F7 url("TemplateData/keyart.jpg") center top / cover no-repeat;
+          color: #5A2E2E; font: 800 18px system-ui, sans-serif; }
+  #title { font-size: 36px; letter-spacing: 1px; color: #FFF6E2;
+           text-shadow: 0 4px 0 #6B2A86, 2px 2px 0 #6B2A86, -2px 2px 0 #6B2A86, 2px -2px 0 #6B2A86, -2px -2px 0 #6B2A86; }
+  #bar { width: 72%; max-width: 300px; height: 26px; border-radius: 12px; background: #FFF6E2;
+         border: 3px solid #6B2A86; box-shadow: 0 4px 0 rgba(107, 42, 134, 0.32); overflow: hidden; padding: 2px; box-sizing: border-box; }
+  #fill { height: 100%; width: 0; border-radius: 8px; background: linear-gradient(180deg, #B8F55A 0%, #8BE03A 60%, #5EC21B 100%); transition: width .2s; }
+  #pct { font-size: 15px; color: #5A2E2E; background: #FFF6E2; border: 2px solid #F3D9A4; border-radius: 12px; padding: 2px 12px; }
+  #err { color: #8B2C3E; font-size: 14px; padding: 0 20px; text-align: center; }
 </style>
 </head>
 <body>
 <div id="wrap"><div id="box">
   <canvas id="unity-canvas" tabindex="-1"></canvas>
-  <div id="load"><div>Block Bus Pop</div><div id="bar"><div id="fill"></div></div><div id="pct">0%</div><div id="err"></div></div>
+  <div id="load"><div id="bar"><div id="fill"></div></div><div id="pct">0%</div><div id="err"></div></div>
 </div></div>
 <script>
   var canvas = document.querySelector("#unity-canvas");
